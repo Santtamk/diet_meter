@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<!--
+  BhojanBalance - Standalone HTML Version
+  ============================================================
+  No-build fallback version using Tailwind CDN.
+  Can be deployed to any static host without Node.js.
+  
+  Features:
+  - All styles inline (Tailwind CDN)
+  - No JavaScript build step
+  - Vanilla JS for form handling
+  - Same visual design as Next.js version
+  
+  Deploy:
+  - Upload this single file to any web server
+  - Or use GitHub Pages, Netlify Drop, Surge.sh
+  
+  Limitations:
+  - No SSR/SSG (SEO less optimal)
+  - No automatic image optimization
+  - Larger bundle size (Tailwind CDN ~3MB uncompressed)
+  - No TypeScript safety
+  
+  Author: BhojanBalance Team
+  Last Updated: November 2025
+-->
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title>BhojanBalance – Practical Diet Course for Every Walk of Life | Coming Soon</title>
+  <meta name="description" content="A practical, affordable diet course rooted in Indian foods, local wisdom, and everyday budgets. Join the waitlist today.">
+  <meta name="keywords" content="Indian diet, affordable nutrition, millet diet, regional food, diet plan India">
+  
+  <!-- Open Graph (Social Media) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BhojanBalance – Practical Diet Course | Coming Soon">
+  <meta property="og:description" content="Affordable diet course rooted in Indian foods and local wisdom. Join the waitlist.">
+  <meta property="og:url" content="https://bhojanbalance.com">
+  <!-- TODO: Add og:image when you have the image -->
+  
+  <!-- Tailwind CSS CDN (v3.4) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            turmeric: '#D4A017',
+            leaf: '#2E7D32',
+            indigo: '#1B2559',
+            cream: '#FFF7E9',
+          },
+          fontFamily: {
+            sans: ['Manrope', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            serif: ['Noto Serif Devanagari', 'ui-serif', 'Georgia', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+  
+  <!-- Inline Styles -->
+  <style>
+    /* Base styles */
+    body {
+      font-family: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+      background-color: #FFF7E9;
+      color: #1B2559;
+    }
+    
+    /* Custom focus styles */
+    *:focus-visible {
+      outline: 2px solid #D4A017;
+      outline-offset: 2px;
+      border-radius: 0.25rem;
+    }
+    
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+    
+    /* Screen reader only class */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border-width: 0;
+    }
+    
+    /* Simple fade-in animation */
+    .fade-in {
+      animation: fadeIn 0.6s ease-out;
+    }
+    
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    /* Spinner animation */
+    .spinner {
+      border: 2px solid rgba(27, 37, 89, 0.1);
+      border-top-color: #1B2559;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      animation: spin 0.6s linear infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body class="antialiased">
+  
+  <!-- Skip Link (Accessibility) -->
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:shadow-lg">
+    Skip to main content
+  </a>
+  
+  <!-- Header -->
+  <header class="relative z-10 bg-transparent">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+      <!-- Logo -->
+      <div class="flex items-center gap-2">
+        <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-turmeric to-leaf">
+          <span class="text-lg font-bold text-white">BB</span>
+        </div>
+        <span class="text-xl font-bold text-indigo">BhojanBalance</span>
+      </div>
+      
+      <!-- Badge -->
+      <span class="inline-flex items-center justify-center px-3 py-1 text-xs font-semibold uppercase tracking-wide rounded-full border bg-gray-100 text-gray-700 border-gray-300">
+        Made in India
+      </span>
+    </div>
+  </header>
+  
+  <!-- Main Content -->
+  <main id="main">
+    
+    <!-- Hero Section -->
+    <section class="relative h-[600px] w-full overflow-hidden bg-indigo">
+      <!-- Background Gradient (placeholder for image) -->
+      <div class="absolute inset-0 bg-gradient-to-br from-leaf via-turmeric to-indigo opacity-30"></div>
+      
+      <!-- Overlay -->
+      <div class="absolute inset-0 bg-gradient-to-b from-black/40 to-black/20"></div>
+      
+      <!-- Hero Content -->
+      <div class="relative z-10 flex h-full items-center">
+        <div class="mx-auto max-w-4xl px-6 text-center fade-in">
+          <!-- Coming Soon Badge -->
+          <div class="mb-6">
+            <span class="inline-flex items-center justify-center px-3 py-1 text-xs font-semibold uppercase tracking-wide rounded-full border bg-turmeric text-indigo border-[#B8890F]">
+              Coming Soon
+            </span>
+          </div>
+          
+          <!-- Heading -->
+          <h1 class="mb-4 text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-6xl">
+            A Practical Diet Course<br>for Every Walk of Life
+          </h1>
+          
+          <!-- Subheading (English) -->
+          <p class="mb-3 text-xl text-white/90 sm:text-2xl">
+            Rooted in Indian foods, local wisdom, and everyday budgets.
+          </p>
+          
+          <!-- Subheading (Hindi) -->
+          <p class="mb-8 text-lg text-white/80 sm:text-xl font-serif" lang="hi">
+            स्थानीय समझ के साथ, भारतीय भोजन पर आधारित।
+          </p>
+          
+          <!-- CTA Button -->
+          <button 
+            onclick="scrollToWaitlist()"
+            class="rounded-2xl bg-turmeric px-8 py-4 text-lg font-semibold text-indigo shadow-xl transition-all hover:bg-[#B8890F] hover:shadow-2xl focus:outline-none focus:ring-2 focus:ring-turmeric focus:ring-offset-2 focus:ring-offset-indigo"
+          >
+            Join the Waitlist
+          </button>
+        </div>
+      </div>
+    </section>
+    
+    <!-- Feature Strip -->
+    <section class="w-full bg-white py-12 sm:py-16">
+      <div class="mx-auto max-w-6xl px-6">
+        <h2 class="sr-only">Course Features</h2>
+        
+        <!-- Feature Grid -->
+        <ul class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          <!-- Feature 1 -->
+          <li class="flex flex-col items-center text-center sm:items-start sm:text-left">
+            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-cream text-turmeric">
+              <!-- Millet Icon (SVG) -->
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="20" x2="12" y2="8" />
+                <circle cx="12" cy="6" r="1.5" fill="currentColor" />
+                <circle cx="10" cy="8" r="1.5" fill="currentColor" />
+                <circle cx="14" cy="8" r="1.5" fill="currentColor" />
+                <circle cx="10" cy="11" r="1.5" fill="currentColor" />
+                <circle cx="14" cy="11" r="1.5" fill="currentColor" />
+                <circle cx="12" cy="13" r="1.5" fill="currentColor" />
+              </svg>
+            </div>
+            <h3 class="mb-2 text-base font-semibold text-indigo">Millet-forward plans</h3>
+            <p class="text-sm text-gray-600">Sustainable, nutrient-dense ancient grains</p>
+          </li>
+          
+          <!-- Feature 2 -->
+          <li class="flex flex-col items-center text-center sm:items-start sm:text-left">
+            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-cream text-turmeric">
+              <!-- Curry Leaf Icon -->
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20 Q12 15 12 10" />
+                <path d="M12 10 Q8 8 6 10" />
+                <path d="M12 12 Q8 10 7 12" />
+                <path d="M12 14 Q8 12 8 14" />
+                <path d="M12 10 Q16 8 18 10" />
+                <path d="M12 12 Q16 10 17 12" />
+                <path d="M12 14 Q16 12 16 14" />
+              </svg>
+            </div>
+            <h3 class="mb-2 text-base font-semibold text-indigo">Regional & seasonal swaps</h3>
+            <p class="text-sm text-gray-600">Local ingredients, zero imports</p>
+          </li>
+          
+          <!-- Feature 3 -->
+          <li class="flex flex-col items-center text-center sm:items-start sm:text-left">
+            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-cream text-turmeric">
+              <!-- Dal Bowl Icon -->
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12 Q3 18 12 20 Q21 18 21 12" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <circle cx="8" cy="14" r="0.5" fill="currentColor" />
+                <circle cx="12" cy="15" r="0.5" fill="currentColor" />
+                <circle cx="16" cy="14" r="0.5" fill="currentColor" />
+              </svg>
+            </div>
+            <h3 class="mb-2 text-base font-semibold text-indigo">Veg & non-veg options</h3>
+            <p class="text-sm text-gray-600">Inclusive meal plans for all diets</p>
+          </li>
+          
+          <!-- Feature 4 -->
+          <li class="flex flex-col items-center text-center sm:items-start sm:text-left">
+            <div class="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-cream text-turmeric">
+              <!-- Tiffin Icon -->
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 4 Q12 2 16 4" />
+                <rect x="6" y="6" width="12" height="4" rx="1" />
+                <rect x="6" y="11" width="12" height="4" rx="1" />
+                <rect x="6" y="16" width="12" height="4" rx="1" />
+              </svg>
+            </div>
+            <h3 class="mb-2 text-base font-semibold text-indigo">Low-cost, high-impact</h3>
+            <p class="text-sm text-gray-600">Budget-friendly habits that last</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+    
+    <!-- Waitlist Section -->
+    <section id="waitlist" class="w-full bg-cream py-16 sm:py-24">
+      <div class="mx-auto max-w-6xl px-6">
+        <h2 class="sr-only">Join Our Waitlist</h2>
+        
+        <!-- Centered Form Card -->
+        <div class="flex justify-center">
+          <div class="w-full max-w-md rounded-2xl bg-white p-8 shadow-xl">
+            <h2 class="mb-6 text-2xl font-semibold text-indigo">Join the Waitlist</h2>
+            
+            <!-- Status Message Area -->
+            <div id="statusMessage" role="status" aria-live="polite" class="mb-4 min-h-[1.5rem]"></div>
+            
+            <!-- Form -->
+            <form id="waitlistForm" novalidate>
+              <!-- Name -->
+              <div class="mb-4">
+                <label for="name" class="mb-1 block text-sm font-medium text-gray-700">
+                  Full Name <span class="text-red-500" aria-label="required">*</span>
+                </label>
+                <input 
+                  type="text" 
+                  id="name" 
+                  name="name" 
+                  required 
+                  class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-turmeric focus:ring-offset-2"
+                >
+                <p id="nameError" class="mt-1 text-sm text-red-600 hidden"></p>
+              </div>
+              
+              <!-- Email -->
+              <div class="mb-4">
+                <label for="email" class="mb-1 block text-sm font-medium text-gray-700">
+                  Email <span class="text-red-500" aria-label="required">*</span>
+                </label>
+                <input 
+                  type="email" 
+                  id="email" 
+                  name="email" 
+                  required 
+                  class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-turmeric focus:ring-offset-2"
+                >
+                <p id="emailError" class="mt-1 text-sm text-red-600 hidden"></p>
+              </div>
+              
+              <!-- City (Optional) -->
+              <div class="mb-4">
+                <label for="city" class="mb-1 block text-sm font-medium text-gray-700">
+                  City <span class="text-xs text-gray-500">(optional)</span>
+                </label>
+                <input 
+                  type="text" 
+                  id="city" 
+                  name="city" 
+                  class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-turmeric focus:ring-offset-2"
+                >
+              </div>
+              
+              <!-- Role -->
+              <div class="mb-4">
+                <label for="role" class="mb-1 block text-sm font-medium text-gray-700">
+                  I am a <span class="text-red-500" aria-label="required">*</span>
+                </label>
+                <select 
+                  id="role" 
+                  name="role" 
+                  required 
+                  class="w-full rounded-lg border border-gray-300 px-4 py-2.5 text-gray-900 focus:outline-none focus:ring-2 focus:ring-turmeric focus:ring-offset-2"
+                >
+                  <option value="Student">Student</option>
+                  <option value="Homemaker">Homemaker</option>
+                  <option value="Working Professional">Working Professional</option>
+                  <option value="Fitness Enthusiast">Fitness Enthusiast</option>
+                  <option value="Senior">Senior</option>
+                </select>
+              </div>
+              
+              <!-- Consent -->
+              <div class="mb-6">
+                <label class="flex items-start gap-2">
+                  <input 
+                    type="checkbox" 
+                    id="consent" 
+                    name="consent" 
+                    required 
+                    class="mt-0.5 h-4 w-4 rounded border-gray-300 text-turmeric focus:ring-2 focus:ring-turmeric focus:ring-offset-2"
+                  >
+                  <span class="text-sm text-gray-700">
+                    I agree to receive updates about the course <span class="text-red-500">*</span>
+                  </span>
+                </label>
+                <p id="consentError" class="mt-1 text-sm text-red-600 hidden"></p>
+              </div>
+              
+              <!-- Honeypot (hidden) -->
+              <div class="absolute left-[-9999px]" aria-hidden="true">
+                <label for="company">Company (leave blank)</label>
+                <input type="text" id="company" name="company" tabindex="-1" autocomplete="off">
+              </div>
+              
+              <!-- Submit Button -->
+              <button 
+                type="submit" 
+                id="submitBtn"
+                class="w-full rounded-2xl bg-turmeric px-6 py-3 text-base font-semibold text-indigo shadow-md transition-all hover:bg-[#B8890F] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-turmeric focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Join the Waitlist
+              </button>
+              
+              <p class="mt-3 text-center text-xs text-gray-500">
+                No spam. Unsubscribe anytime.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+  </main>
+  
+  <!-- Footer -->
+  <footer class="border-t border-gray-200 bg-white py-8">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
+        <div class="text-sm text-gray-600">
+          © <span id="currentYear"></span> BhojanBalance. All rights reserved.
+        </div>
+        <div class="flex gap-6 text-sm">
+          <a href="#" class="text-gray-600 hover:text-turmeric">Privacy Policy</a>
+          <a href="#" class="text-gray-600 hover:text-turmeric">Terms of Service</a>
+          <a href="https://twitter.com/bhojanbalance" target="_blank" rel="noopener noreferrer" class="text-gray-600 hover:text-turmeric">Twitter</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  
+  <!-- JavaScript -->
+  <script>
+    // Set current year in footer
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+    
+    // Smooth scroll to waitlist
+    function scrollToWaitlist() {
+      document.getElementById('waitlist').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    
+    // Form submission handler
+    const form = document.getElementById('waitlistForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusMessage = document.getElementById('statusMessage');
+    const formMountTime = Date.now();
+    
+    // Clear error messages
+    function clearErrors() {
+      ['nameError', 'emailError', 'consentError'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+    }
+    
+    // Show error message
+    function showError(fieldId, message) {
+      const el = document.getElementById(fieldId + 'Error');
+      if (el) {
+        el.textContent = message;
+        el.classList.remove('hidden');
+      }
+    }
+    
+    // Show status message
+    function showStatus(message, isSuccess) {
+      statusMessage.innerHTML = `
+        <div class="rounded-lg p-3 text-sm ${isSuccess ? 'bg-leaf bg-opacity-10 text-leaf' : 'bg-red-50 text-red-700'}">
+          ${message}
+        </div>
+      `;
+    }
+    
+    // Validate form
+    function validateForm(data) {
+      clearErrors();
+      let isValid = true;
+      
+      // Name
+      if (data.name.trim().length < 2) {
+        showError('name', 'Name must be at least 2 characters');
+        isValid = false;
+      }
+      
+      // Email
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(data.email)) {
+        showError('email', 'Please enter a valid email address');
+        isValid = false;
+      }
+      
+      // Consent
+      if (!data.consent) {
+        showError('consent', 'You must agree to receive updates');
+        isValid = false;
+      }
+      
+      // Honeypot
+      if (data.company !== '') {
+        return false; // Silent fail (bot detected)
+      }
+      
+      return isValid;
+    }
+    
+    // Handle form submission
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      // Collect form data
+      const formData = new FormData(form);
+      const data = {
+        name: formData.get('name'),
+        email: formData.get('email'),
+        city: formData.get('city') || '',
+        role: formData.get('role'),
+        consent: formData.get('consent') === 'on',
+        company: formData.get('company') || ''
+      };
+      
+      // Validate
+      if (!validateForm(data)) {
+        showStatus('Please fix the errors above', false);
+        return;
+      }
+      
+      // Anti-bot timing check (1 second minimum)
+      const timeElapsed = Date.now() - formMountTime;
+      if (timeElapsed < 1000) {
+        await new Promise(resolve => setTimeout(resolve, 1000 - timeElapsed));
+      }
+      
+      // Disable button
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<div class="flex items-center justify-center gap-2"><div class="spinner"></div>Submitting...</div>';
+      
+      try {
+        // Submit to API (if Next.js version is hosted together)
+        // Otherwise, show success message and handle manually
+        const response = await fetch('/api/waitlist', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        
+        if (response.ok) {
+          showStatus('<strong>आप जुड़ गए!</strong> We\'ll email you when we open.', true);
+          form.reset();
+          
+          // Auto-dismiss after 10 seconds
+          setTimeout(() => {
+            statusMessage.innerHTML = '';
+          }, 10000);
+        } else {
+          throw new Error('Submission failed');
+        }
+      } catch (error) {
+        // Fallback: If API not available, show contact info
+        showStatus('Unable to submit. Please email us at hello@bhojanbalance.com', false);
+      } finally {
+        // Re-enable button
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = 'Join the Waitlist';
+      }
+    });
+  </script>
+  
+</body>
+</html>

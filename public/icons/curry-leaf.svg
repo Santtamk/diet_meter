@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Stem -->
+  <path d="M12 20 Q12 15 12 10" />
+  <!-- Leaves -->
+  <path d="M12 10 Q8 8 6 10" />
+  <path d="M12 12 Q8 10 7 12" />
+  <path d="M12 14 Q8 12 8 14" />
+  <path d="M12 10 Q16 8 18 10" />
+  <path d="M12 12 Q16 10 17 12" />
+  <path d="M12 14 Q16 12 16 14" />
+</svg>

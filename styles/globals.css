@@ -1,0 +1,183 @@
+/**
+ * Global Styles
+ * ============================================================
+ * Tailwind v4 imports + CSS custom properties for India-themed palette.
+ * Ensures WCAG AA color contrast for text/background combinations.
+ * Defines focus-visible styles for keyboard navigation accessibility.
+ */
+
+@import "tailwindcss";
+
+/**
+ * CSS Custom Properties (Design Tokens)
+ * ============================================================
+ * Using semantic color naming based on Indian spices/nature.
+ * These can be consumed in Tailwind or vanilla CSS.
+ */
+:root {
+  /* India-themed palette with contrast-safe values */
+  --turmeric: #D4A017;    /* Warm yellow-gold for CTAs and accents */
+  --leaf: #2E7D32;        /* Fresh green for trust/growth signals */
+  --indigo: #1B2559;      /* Deep blue for text and authority */
+  --cream: #FFF7E9;       /* Soft off-white background */
+  
+  /* Semantic mappings */
+  --background: var(--cream);
+  --foreground: var(--indigo);
+  --primary: var(--turmeric);
+  --success: var(--leaf);
+  
+  /* Typography (font variables are injected by Next.js font loader) */
+  --font-sans: var(--font-manrope, ui-sans-serif, system-ui, sans-serif);
+  --font-serif: var(--font-noto-serif-devanagari, ui-serif, Georgia, serif);
+}
+
+/**
+ * Dark mode override (optional - currently disabled for brand consistency)
+ * Uncomment if you want to support dark mode in the future
+ */
+/* @media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+} */
+
+/**
+ * Base element styles
+ * ============================================================
+ */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  /* Prevent layout shift during font load */
+  font-display: swap;
+  /* Smooth scrolling for anchor links (hero CTA → form) */
+  scroll-behavior: smooth;
+}
+
+/**
+ * Respect user's motion preferences (accessibility)
+ * ============================================================
+ * Disable smooth scrolling and transitions for users who prefer reduced motion.
+ * Framer Motion also checks this internally, but we apply it globally for consistency.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/**
+ * Enhanced focus styles for keyboard navigation
+ * ============================================================
+ * Visible focus rings with offset for better contrast against backgrounds.
+ * Uses :focus-visible to only show on keyboard navigation, not mouse clicks.
+ */
+*:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 0.25rem;
+}
+
+/**
+ * Button and interactive element focus
+ * ============================================================
+ * Tailwind's focus:ring utilities are preferred in components,
+ * but this provides a baseline for any missed elements.
+ */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/**
+ * Remove default focus styles when using mouse/touch
+ * ============================================================
+ * :focus-visible handles this automatically in modern browsers
+ */
+*:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/**
+ * Typography baseline
+ * ============================================================
+ * Let Tailwind handle most typography, but set sensible defaults
+ */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--foreground);
+}
+
+p {
+  line-height: 1.6;
+}
+
+/**
+ * Form element improvements
+ * ============================================================
+ * Better cross-browser consistency for form controls
+ */
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: 100%;
+}
+
+/**
+ * Utility: Visually hidden (screen reader only)
+ * ============================================================
+ * For accessibility - content visible to screen readers but not visual users.
+ * Used for form labels, skip links, etc.
+ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/**
+ * Utility: Focus visible helper
+ * ============================================================
+ * For custom focus indicators in complex components
+ */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-[#D4A017] focus:ring-offset-2;
+}
+
+/**
+ * Print styles (minimal)
+ * ============================================================
+ * Remove backgrounds and optimize for print if user prints the page
+ */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  
+  /* Hide decorative elements */
+  img[alt=""],
+  [aria-hidden="true"] {
+    display: none;
+  }
+}

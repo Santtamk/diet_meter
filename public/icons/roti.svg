@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Circle -->
+  <circle cx="12" cy="12" r="9" />
+  <!-- Texture marks -->
+  <path d="M8 10 Q10 12 8 14" />
+  <path d="M16 10 Q14 12 16 14" />
+  <path d="M10 8 Q12 10 14 8" />
+  <path d="M10 16 Q12 14 14 16" />
+</svg>
